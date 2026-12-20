@@ -1,0 +1,13 @@
+{
+  "domain": "wifi_survey",
+  "name": "WiFi Survey",
+  "codeowners": ["@unpaved028"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/unpaved028/ha-wifi-survey-integration",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/unpaved028/ha-wifi-survey-integration/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

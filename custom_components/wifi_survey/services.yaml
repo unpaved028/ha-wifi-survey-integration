@@ -1,0 +1,6 @@
+start_measurement:
+  fields:
+    scan:
+      default: true
+      selector:
+        boolean:

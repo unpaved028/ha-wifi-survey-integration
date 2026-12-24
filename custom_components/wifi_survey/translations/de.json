@@ -4,26 +4,54 @@
       "user": {
         "title": "WLAN-Survey-App verbinden",
         "description": "Adresse der WLAN-Survey-App. Vorgeschlagen ist die interne Adresse der App in Home Assistant; nur ändern, wenn die App woanders läuft.",
-        "data": {"url": "URL"}
+        "data": {
+          "url": "URL",
+          "access_key": "Zugangsschlüssel"
+        },
+        "data_description": {
+          "access_key": "Nur, wenn in der Konfiguration der App einer gesetzt ist."
+        }
       }
     },
-    "error": {"cannot_connect": "Unter dieser Adresse antwortet die App nicht. Ist sie installiert und gestartet?"},
-    "abort": {"already_configured": "Die App ist bereits eingerichtet."}
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet die App nicht. Ist sie installiert und gestartet?",
+      "invalid_key": "Der Zugangsschlüssel fehlt oder ist falsch. Er steht in der Konfiguration der App „WiFi Survey“."
+    },
+    "abort": {
+      "already_configured": "Die App ist bereits eingerichtet."
+    }
   },
   "entity": {
     "sensor": {
-      "coverage": {"name": "{floor} gute Abdeckung {band} GHz"},
-      "last_measurement": {"name": "Letzte Messung"},
-      "findings": {"name": "Empfehlungen"},
-      "setup_todo": {"name": "Offene Einrichtungsschritte"}
+      "coverage": {
+        "name": "{floor} gute Abdeckung {band} GHz"
+      },
+      "last_measurement": {
+        "name": "Letzte Messung"
+      },
+      "findings": {
+        "name": "Empfehlungen"
+      },
+      "setup_todo": {
+        "name": "Offene Einrichtungsschritte"
+      }
     },
-    "button": {"start_measurement": {"name": "Messlauf starten"}}
+    "button": {
+      "start_measurement": {
+        "name": "Messlauf starten"
+      }
+    }
   },
   "services": {
     "start_measurement": {
       "name": "Messlauf starten",
       "description": "Liest Signalwerte aus dem Router-Mesh und den Scan-Geräten (dauert etwa eine Minute).",
-      "fields": {"scan": {"name": "Scan", "description": "Shelly-Geräte nach Access Points scannen lassen."}}
+      "fields": {
+        "scan": {
+          "name": "Scan",
+          "description": "Shelly-Geräte nach Access Points scannen lassen."
+        }
+      }
     }
   }
 }

@@ -14,6 +14,10 @@ class WifiSurveyError(Exception):
     """The app could not be reached or answered with an error."""
 
 
+class WifiSurveyAuthError(WifiSurveyError):
+    """The app asks for an access key (app 1.16.0 or newer) and ours is missing or wrong."""
+
+
 @dataclass
 class FloorCoverage:
     floor_id: str
@@ -57,14 +61,17 @@ def parse_evaluation(data: dict[str, Any]) -> tuple[str | None, list[FloorCovera
 
 
 class WifiSurveyClient:
-    def __init__(self, session: aiohttp.ClientSession, url: str) -> None:
+    def __init__(self, session: aiohttp.ClientSession, url: str, access_key: str | None = None) -> None:
         self._session = session
+        self._headers = {"Authorization": f"Bearer {access_key}"} if access_key else {}
         self.url = url.rstrip("/")
 
     async def _request(self, method: str, path: str, timeout: float = 60, **kw: Any) -> Any:
         try:
-            async with self._session.request(method, self.url + path,
+            async with self._session.request(method, self.url + path, headers=self._headers,
                                              timeout=aiohttp.ClientTimeout(total=timeout), **kw) as r:
+                if r.status == 401:
+                    raise WifiSurveyAuthError(f"{method} {path}: access key missing or wrong")
                 if r.status >= 400:
                     detail = (await r.text())[:300]
                     raise WifiSurveyError(f"{method} {path}: HTTP {r.status} {detail}")
@@ -80,6 +87,8 @@ class WifiSurveyClient:
         try:
             ev = await self._request("GET", "/api/evaluation", timeout=120)
             measured_at, floors, total, warn = parse_evaluation(ev)
+        except WifiSurveyAuthError:
+            raise
         except WifiSurveyError:
             # No floor evaluated yet (new project): keep the app sensors, coverage stays empty
             measured_at, floors, total, warn = None, [], 0, 0

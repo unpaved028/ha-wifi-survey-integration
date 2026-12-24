@@ -115,3 +115,21 @@ def test_http_error_raises():
     s = _Session({("GET", "/api/info"): (502, "bad gateway")})
     with pytest.raises(api.WifiSurveyError):
         asyncio.run(api.WifiSurveyClient(s, "http://app:8099").info())
+
+
+def test_access_key_is_sent_and_missing_key_is_an_auth_error():
+    class Session:
+        def __init__(self, status):
+            self.status, self.headers = status, None
+
+        def request(self, method, url, headers=None, **kw):
+            self.headers = headers
+            return _Resp(self.status, {"version": "1"})
+
+    s = Session(200)
+    asyncio.run(api.WifiSurveyClient(s, "http://x", "k1").info())
+    assert s.headers == {"Authorization": "Bearer k1"}
+    s = Session(401)
+    with pytest.raises(api.WifiSurveyAuthError):
+        asyncio.run(api.WifiSurveyClient(s, "http://x").summary())
+    assert s.headers == {}

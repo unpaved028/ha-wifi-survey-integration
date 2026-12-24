@@ -9,7 +9,13 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import WifiSurveyClient
-from .const import ATTR_SCAN, CONF_URL, DOMAIN, SERVICE_START_MEASUREMENT
+from .const import (
+    ATTR_SCAN,
+    CONF_ACCESS_KEY,
+    CONF_URL,
+    DOMAIN,
+    SERVICE_START_MEASUREMENT,
+)
 from .coordinator import WifiSurveyCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.BUTTON]
@@ -18,7 +24,7 @@ type WifiSurveyConfigEntry = ConfigEntry[WifiSurveyCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: WifiSurveyConfigEntry) -> bool:
-    client = WifiSurveyClient(async_get_clientsession(hass), entry.data[CONF_URL])
+    client = WifiSurveyClient(async_get_clientsession(hass), entry.data[CONF_URL], entry.data.get(CONF_ACCESS_KEY))
     coordinator = WifiSurveyCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

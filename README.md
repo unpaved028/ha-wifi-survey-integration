@@ -1,6 +1,6 @@
 # WiFi Survey (Home Assistant Integration)
 
-> **Status: Early version (`0.1.0`).** Tested in a Home Assistant 2026.12 container against the WiFi Survey app 1.11.0 (example house): setup flow, sensors, button, action, reload and restart. Not yet tested on a Supervisor install with the app's internal address. Not yet in the HACS default catalog.
+> **Status: Early version (`0.2.0`).** Tested in a Home Assistant 2026.12 container against the WiFi Survey app 1.11.0 (example house): setup flow, sensors, button, action, reload and restart. Version 0.2.0 was checked in the same container against app 1.16.0 (setup with and without access key, sensors). Not yet tested on a Supervisor install with the app's internal address. Not yet in the HACS default catalog.
 
 Home Assistant integration for the [WiFi Survey app](https://github.com/unpaved028/ha-wifi-survey).
 
@@ -35,6 +35,8 @@ Home Assistant integration for the [WiFi Survey app](https://github.com/unpaved0
    - `http://687b7227-wifi-survey:8099` (app installed from `unpaved028/ha-wifi-survey`)
    - `http://local-wifi-survey:8099` (local app in `/addons`)
 3. Because communication uses the internal Supervisor network on port `8099`, no direct external app port is needed. Change the suggested URL only if the app runs elsewhere.
+
+If you set an **access key** in the configuration of the app (app 1.16.0 or newer), enter it here too. To change it later, run the setup again.
 
 Only one instance can be configured per Home Assistant.
 

@@ -4,26 +4,54 @@
       "user": {
         "title": "Connect the WiFi Survey app",
         "description": "Address of the WiFi Survey app. The suggestion is the app's internal address in Home Assistant; change it only if the app runs elsewhere.",
-        "data": {"url": "URL"}
+        "data": {
+          "url": "URL",
+          "access_key": "Access key"
+        },
+        "data_description": {
+          "access_key": "Only if you set one in the configuration of the app."
+        }
       }
     },
-    "error": {"cannot_connect": "The app did not answer at this address. Is it installed and started?"},
-    "abort": {"already_configured": "The app is already set up."}
+    "error": {
+      "cannot_connect": "The app did not answer at this address. Is it installed and started?",
+      "invalid_key": "The access key is missing or wrong. You find it in the configuration of the WiFi Survey app."
+    },
+    "abort": {
+      "already_configured": "The app is already set up."
+    }
   },
   "entity": {
     "sensor": {
-      "coverage": {"name": "{floor} good coverage {band} GHz"},
-      "last_measurement": {"name": "Last measurement"},
-      "findings": {"name": "Recommendations"},
-      "setup_todo": {"name": "Open setup steps"}
+      "coverage": {
+        "name": "{floor} good coverage {band} GHz"
+      },
+      "last_measurement": {
+        "name": "Last measurement"
+      },
+      "findings": {
+        "name": "Recommendations"
+      },
+      "setup_todo": {
+        "name": "Open setup steps"
+      }
     },
-    "button": {"start_measurement": {"name": "Start measurement"}}
+    "button": {
+      "start_measurement": {
+        "name": "Start measurement"
+      }
+    }
   },
   "services": {
     "start_measurement": {
       "name": "Start measurement",
       "description": "Reads signal values from the router mesh and the scanning devices (takes about a minute).",
-      "fields": {"scan": {"name": "Scan", "description": "Let the Shelly devices scan for access points."}}
+      "fields": {
+        "scan": {
+          "name": "Scan",
+          "description": "Let the Shelly devices scan for access points."
+        }
+      }
     }
   }
 }

@@ -3,6 +3,7 @@
 DOMAIN = "wifi_survey"
 
 CONF_URL = "url"
+CONF_ACCESS_KEY = "access_key"
 
 # The app listens on port 8099 inside its container (ingress). Home Assistant reaches it on the
 # internal Supervisor network by the app's host name: slug with "_" replaced by "-".
